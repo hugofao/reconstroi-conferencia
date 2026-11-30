@@ -15,6 +15,8 @@ CAMPANHAS = {
                   "assunto": lambda dias, faltam: f"[RE] CONSTRÓI - {faltam} - A obra está quase a começar"},
     "dia": {"html": "countdown/dia.html", "txt": "countdown/dia.txt", "enviados": "countdown/enviados-dia.txt", "min_dias": 0,
             "assunto": lambda dias, faltam: "[RE] CONSTRÓI - Já só faltam algumas horas!"},
+    "obrigado": {"html": "countdown/obrigado.html", "txt": "countdown/obrigado.txt", "enviados": "countdown/enviados-obrigado.txt", "min_dias": -60,
+                 "assunto": lambda dias, faltam: "[RE]CONSTRÓI - Obrigado por teres vindo à obra!"},
 }
 
 def esc(v):
@@ -70,7 +72,7 @@ def main():
         res.append(f"Teste: endereço de teste {'encontrado' if teste else 'NÃO encontrado'} no Excel")
         pendentes = teste
     if modo in ("enviar", "teste") and pendentes:
-        if dias < camp["min_dias"]: sys.exit("A conferência já começou.")
+        if dias < camp["min_dias"]: sys.exit("Fora do prazo desta campanha.")
         html0, txt0 = open(camp["html"]).read(), open(camp["txt"]).read()
         ok, falhas = 0, []
         for i, (mail, nome) in enumerate(pendentes, 1):
