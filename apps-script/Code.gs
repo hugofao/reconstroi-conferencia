@@ -38,6 +38,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.tipo === "inquerito") return guardarInquerito(d); // página /inquerito/ do site
     if (d.website || !String(d.name || "").trim()) return ContentService.createTextOutput("ignorado");
     const ss = folha();
     const sh = ss.getSheetByName(ABA) || ss.insertSheet(ABA);
@@ -60,6 +61,61 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ───────────────────────── Inquérito de avaliação (página /inquerito/) ─────────────────────────
+// Escreve cada resposta numa linha do separador "Inquérito" (criado automaticamente na 1.ª resposta).
+// Não envia emails.
+const ABA_INQUERITO = "Inquérito";
+const CABECALHO_INQUERITO = [
+  "ID", "Data/hora (Lisboa)",
+  "1. Avaliação geral (1-5)", "2. Sessão que mais marcou", "3. Relevância dos temas (1-5)", "4. O que vai pôr em prática",
+  "5. Org.: Inscrição (1-5)", "5. Org.: Receção (1-5)", "5. Org.: Almoço (1-5)", "5. Org.: Horários (1-5)", "5. Org.: Espaço (1-5)",
+  "6. O que melhoraria", "7. Temas para o futuro", "8. Participaria de novo", "9. Recomendaria (0-10)",
+  "10. Testemunho", "Autoriza partilhar testemunho", "Nome para o testemunho",
+];
+const SESSOES = ["Literacia Emocional e Solidão", "Redefinir o Silêncio Masculino"];
+
+function guardarInquerito(d) {
+  if (d.website) return ContentService.createTextOutput("ignorado");
+  const nota = (v, de, ate) => { const n = Number(v); return String(v).trim() !== "" && Number.isInteger(n) && n >= de && n <= ate ? n : ""; };
+  const opcao = (v, lista) => (lista.indexOf(String(v)) !== -1 ? String(v) : "");
+  const linha = [
+    nota(d.geral, 1, 5), opcao(d.sessao, SESSOES), nota(d.relevancia, 1, 5), textoLongo(d.pratica),
+    nota(d.org_inscricao, 1, 5), nota(d.org_rececao, 1, 5), nota(d.org_almoco, 1, 5), nota(d.org_horarios, 1, 5), nota(d.org_espaco, 1, 5),
+    textoLongo(d.melhorar), textoLongo(d.temas), opcao(d.proxima, ["Sim", "Talvez", "Não"]), nota(d.recomenda, 0, 10),
+    textoLongo(d.testemunho), d.autoriza === "Sim" ? "Sim" : "Não", d.autoriza === "Sim" ? limpar(d.nome).slice(0, 80) : "",
+  ];
+  if (linha.every((v, i) => v === "" || (i === 14 && v === "Não"))) return ContentService.createTextOutput("ignorado"); // nada respondido
+
+  const ss = folha();
+  const sh = ss.getSheetByName(ABA_INQUERITO) || ss.insertSheet(ABA_INQUERITO);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(CABECALHO_INQUERITO);
+    sh.getRange(1, 1, 1, CABECALHO_INQUERITO.length).setFontWeight("bold").setWrap(true);
+    sh.setFrozenRows(1);
+  }
+  const id = String(d.id || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 16).toUpperCase();
+  if (id && sh.getLastRow() > 1) {
+    const ids = sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues();
+    if (ids.some((l) => String(l[0]) === id)) return ContentService.createTextOutput("repetido"); // reenvio da mesma resposta
+  }
+  const quando = Utilities.formatDate(new Date(), "Europe/Lisbon", "yyyy-MM-dd HH:mm");
+  sh.appendRow([id, quando].concat(linha));
+  return ContentService.createTextOutput("ok");
+}
+
+function textoLongo(v) {
+  v = String(v == null ? "" : v).trim().slice(0, 1500);
+  return /^[=+\-@]/.test(v) ? "'" + v : v; // evita fórmulas maliciosas
+}
+
+// Corre isto no editor ("testarInquerito" → Executar): escreve uma resposta de teste no separador "Inquérito".
+function testarInquerito() {
+  const r = guardarInquerito({ tipo: "inquerito", id: "TESTE" + Date.now(), geral: "5", sessao: SESSOES[0], relevancia: "4", pratica: "Teste do editor",
+    org_inscricao: "5", org_rececao: "5", org_almoco: "4", org_horarios: "4", org_espaco: "5", melhorar: "", temas: "", proxima: "Sim", recomenda: "9",
+    testemunho: "", autoriza: "Não", nome: "" });
+  Logger.log("Resultado: " + r.getContent() + "\nApaga a linha de teste no separador \"" + ABA_INQUERITO + "\": " + folha().getUrl());
 }
 
 function esc(v) {

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inquérito de avaliação · [RE]CONSTRÓI · Conferência de Homens</title>
+<meta name="description" content="Ajude-nos a preparar a próxima edição da [RE]CONSTRÓI: responda ao inquérito de avaliação (cerca de 3 minutos).">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Inquérito de avaliação · [RE]CONSTRÓI">
+<meta property="og:description" content="A sua opinião ajuda-nos a preparar a próxima edição, a 23 e 24 de outubro de 2027.">
+<meta property="og:image" content="../assets/fundo-topo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14100d;--bg2:#1d1712;--card:#241c15;--tx:#f4ece4;--mut:#b9aa9a;--or:#f26a1b;--or2:#ff8a3d;--ln:#3a2d22;--bad:#ff6b5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Montserrat,system-ui,sans-serif}
+a{color:var(--or2)}
+.w{max-width:720px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(rgba(20,16,13,.6),rgba(20,16,13,.85) 60%,var(--bg)),url(../assets/fundo-topo.jpg) center top/cover no-repeat;padding:34px 0 40px}
+header .top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+header .top img{width:64px;height:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+header .top a{color:var(--tx);text-decoration:none;font-weight:800;letter-spacing:.02em}header .top a span{color:var(--or)}
+header small{letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mut)}
+h1{font-size:clamp(28px,6vw,42px);font-weight:800;margin:6px 0 12px;line-height:1.15}
+h1 i{font-style:normal;color:var(--or)}
+header p{color:var(--tx);margin:0 0 8px;max-width:620px}
+form{padding:8px 0 50px}
+fieldset{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px 22px 22px;margin:0 0 18px;min-width:0}
+fieldset.bad{border-color:var(--bad)}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:700;font-size:17px;line-height:1.4}
+legend b{color:var(--or);margin-right:6px}
+legend small,.hint{display:block;font-weight:400;font-size:13.5px;color:var(--mut);margin-top:2px}
+.req{color:var(--or2)}
+.scale{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.scale label{position:relative;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font-weight:700;font-size:16px;transition:background .15s,border-color .15s}
+.scale label:hover span{border-color:var(--or2)}
+.scale input:focus-visible+span{outline:2px solid var(--or2);outline-offset:2px}
+.scale input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
+.scale.n11 span{min-width:40px;padding:0 6px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:6px;max-width:300px}
+.scale.n11+.ends{max-width:none;gap:12px}
+.opts{display:flex;flex-direction:column;gap:8px;clear:both}
+.opts span{justify-content:flex-start;width:100%;font-weight:500;text-align:left}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:center;clear:both;margin-top:10px}
+.row:first-of-type{margin-top:0}
+.row .lbl{font-weight:600;font-size:15px}
+.row .scale span{min-width:42px;height:42px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:6px;margin-top:16px}}
+textarea,input[type=text]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:12px;font:16px Montserrat,sans-serif;clear:both;display:block}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--or);border-color:var(--or)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:12px;cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--or);width:18px;height:18px;flex:none}
+.sub{margin-top:12px}
+.sub label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.btn{display:inline-block;background:var(--or);color:#fff;border:0;border-radius:6px;padding:14px 30px;cursor:pointer;font:700 17px Montserrat,sans-serif}
+.btn:hover{background:var(--or2)}.btn:disabled{opacity:.6;cursor:default}
+#msg{margin:16px 0 0;padding:0;font-size:15px}
+#msg.err{color:var(--bad)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.done{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:30px 26px;margin:10px 0 60px;text-align:center}
+.done h2{margin:0 0 10px;font-size:26px}.done p{color:var(--mut);margin:8px 0}
+footer{padding:30px 0;border-top:1px solid var(--ln);color:var(--mut);font-size:14px;text-align:center}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <div class="top"><img src="../assets/logo.png" alt="" width="64" height="64"><a href="../"><span>[</span>RE<span>]</span>CONSTRÓI</a></div>
+  <small>Vistoria da obra · Inquérito de avaliação</small>
+  <h1>Como correu a <i>[RE]CONSTRÓI</i>?</h1>
+  <p>Obrigado por ter estado connosco nos dias 28 e 29 de novembro na AD Benfica. A sua opinião ajuda-nos a preparar a próxima edição, já marcada para <b>23 e 24 de outubro de 2027</b>.</p>
+  <p style="color:var(--mut);font-size:14px">Demora cerca de 3 minutos. Não pedimos o seu nome nem o seu email. Os campos com <span class="req">*</span> são obrigatórios.</p>
+</div></header>
+
+<main class="w">
+<form id="f" novalidate>
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset id="q1">
+    <legend><b>1.</b>De 1 a 5, como avalia a conferência no geral? <span class="req">*</span></legend>
+    <div class="scale" data-name="geral" data-n="5"></div>
+    <div class="ends"><span>1 · Fraca</span><span>5 · Excelente</span></div>
+  </fieldset>
+
+  <fieldset id="q2">
+    <legend><b>2.</b>Que sessão o marcou mais? <span class="req">*</span></legend>
+    <div class="scale opts">
+      <label><input type="radio" name="sessao" value="Literacia Emocional e Solidão"><span>Literacia Emocional e Solidão</span></label>
+      <label><input type="radio" name="sessao" value="Redefinir o Silêncio Masculino"><span>Redefinir o Silêncio Masculino</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="q3">
+    <legend><b>3.</b>De 1 a 5, quão relevantes foram os temas para a sua vida? <span class="req">*</span></legend>
+    <div class="scale" data-name="relevancia" data-n="5"></div>
+    <div class="ends"><span>1 · Nada relevantes</span><span>5 · Muito relevantes</span></div>
+  </fieldset>
+
+  <fieldset id="q4">
+    <legend><b>4.</b>O que levou consigo para pôr em prática?</legend>
+    <textarea id="pratica" maxlength="1500" aria-label="O que levou consigo para pôr em prática?"></textarea>
+  </fieldset>
+
+  <fieldset id="q5">
+    <legend><b>5.</b>Como avalia a organização? <span class="req">*</span><small>De 1 (fraca) a 5 (excelente) em cada ponto.</small></legend>
+    <div class="row"><div class="lbl" id="l-inscricao">Inscrição</div><div class="scale" data-name="org_inscricao" data-n="5" aria-labelledby="l-inscricao"></div></div>
+    <div class="row"><div class="lbl" id="l-rececao">Receção</div><div class="scale" data-name="org_rececao" data-n="5" aria-labelledby="l-rececao"></div></div>
+    <div class="row"><div class="lbl" id="l-almoco">Almoço</div><div class="scale" data-name="org_almoco" data-n="5" aria-labelledby="l-almoco"></div></div>
+    <div class="row"><div class="lbl" id="l-horarios">Horários</div><div class="scale" data-name="org_horarios" data-n="5" aria-labelledby="l-horarios"></div></div>
+    <div class="row"><div class="lbl" id="l-espaco">Espaço</div><div class="scale" data-name="org_espaco" data-n="5" aria-labelledby="l-espaco"></div></div>
+  </fieldset>
+
+  <fieldset id="q6">
+    <legend><b>6.</b>O que melhoraria numa próxima edição?</legend>
+    <textarea id="melhorar" maxlength="1500" aria-label="O que melhoraria numa próxima edição?"></textarea>
+  </fieldset>
+
+  <fieldset id="q7">
+    <legend><b>7.</b>Que temas gostaria de ver no futuro?</legend>
+    <textarea id="temas" maxlength="1500" aria-label="Que temas gostaria de ver no futuro?"></textarea>
+  </fieldset>
+
+  <fieldset id="q8">
+    <legend><b>8.</b>Participaria numa próxima edição? <span class="req">*</span></legend>
+    <div class="scale">
+      <label><input type="radio" name="proxima" value="Sim"><span>Sim</span></label>
+      <label><input type="radio" name="proxima" value="Talvez"><span>Talvez</span></label>
+      <label><input type="radio" name="proxima" value="Não"><span>Não</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="q9">
+    <legend><b>9.</b>Recomendaria a um amigo? <span class="req">*</span><small>De 0 (de certeza que não) a 10 (de certeza que sim).</small></legend>
+    <div class="scale n11" data-name="recomenda" data-n="10" data-from="0"></div>
+    <div class="ends"><span>0 · Não recomendaria</span><span>10 · Recomendaria de certeza</span></div>
+  </fieldset>
+
+  <fieldset id="q10">
+    <legend><b>10.</b>Deixe uma palavra ou testemunho que possamos partilhar, com a sua autorização. <small>Opcional.</small></legend>
+    <textarea id="testemunho" maxlength="1500" aria-label="Palavra ou testemunho"></textarea>
+    <label class="chk"><input type="checkbox" id="autoriza"> Autorizo a equipa [RE]CONSTRÓI a partilhar este testemunho (por exemplo, no website ou nas redes sociais).</label>
+    <div class="sub" id="nome-wrap" hidden>
+      <label for="nome">Como quer ser identificado? <small style="font-weight:400;color:var(--mut)">(opcional, ex.: "João, 45 anos". Se deixar vazio, fica anónimo.)</small></label>
+      <input type="text" id="nome" maxlength="80" autocomplete="off">
+    </div>
+  </fieldset>
+
+  <button class="btn" id="go" type="submit">Enviar respostas</button>
+  <div id="msg" role="alert" aria-live="assertive"></div>
+</form>
+
+<div class="done" id="done" hidden>
+  <h2>Obrigado! 🧱</h2>
+  <p>As suas respostas foram recebidas. Vão ajudar-nos muito a preparar a próxima edição.</p>
+  <p>Até <b>23 e 24 de outubro de 2027</b>.</p>
+  <p style="margin-top:18px"><a href="../">Voltar ao website da [RE]CONSTRÓI</a></p>
+</div>
+</main>
+
+<footer><div class="w">[RE]CONSTRÓI · Conferência de Homens · AD Benfica · 2026</div></footer>
+
+<script>
+// Envia as respostas para a mesma Web App do Google Apps Script das inscrições,
+// que as escreve no separador "Inquérito" da folha Google (ver apps-script/Code.gs).
+const SHEETS="https://script.google.com/macros/s/AKfycbyTz-Wx7ndbv2eiX3I0xj_AO2oMhmGSDbADZbEWAa8U0L7KKX9JQqIxUlznyryFtcIS/exec";
+const $=id=>document.getElementById(id);
+
+// desenhar as escalas numéricas
+document.querySelectorAll(".scale[data-n]").forEach(s=>{
+  const from=Number(s.dataset.from||1), to=Number(s.dataset.n);
+  s.setAttribute("role","radiogroup");
+  for(let i=from;i<=to;i++){
+    const l=document.createElement("label"), inp=document.createElement("input"), sp=document.createElement("span");
+    inp.type="radio";inp.name=s.dataset.name;inp.value=String(i);sp.textContent=i;
+    l.append(inp,sp);s.appendChild(l);
+  }
+});
+const val=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||"";
+$("autoriza").addEventListener("change",()=>{$("nome-wrap").hidden=!$("autoriza").checked});
+document.addEventListener("change",e=>{const fs=e.target.closest("fieldset");if(fs)fs.classList.remove("bad")});
+
+const OBRIG=[["q1",["geral"],"1. Avaliação geral"],["q2",["sessao"],"2. Sessão que o marcou mais"],["q3",["relevancia"],"3. Relevância dos temas"],
+  ["q5",["org_inscricao","org_rececao","org_almoco","org_horarios","org_espaco"],"5. Organização (responda aos 5 pontos)"],
+  ["q8",["proxima"],"8. Próxima edição"],["q9",["recomenda"],"9. Recomendaria a um amigo"]];
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if($("website").value) return; // honeypot
+  const falta=OBRIG.filter(([,ns])=>ns.some(n=>!val(n)));
+  document.querySelectorAll("fieldset.bad").forEach(x=>x.classList.remove("bad"));
+  if(falta.length){
+    falta.forEach(([id])=>$(id).classList.add("bad"));
+    const m=$("msg");m.className="err";m.textContent="Falta responder: "+falta.map(x=>x[2]).join("; ")+".";
+    $(falta[0][0]).scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
+  const btn=$("go");btn.disabled=true;btn.textContent="A enviar…";$("msg").textContent="";$("msg").className="";
+  const id=sessionStorage.getItem("inq-id")||Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>"23456789ABCDEFGHJKMNPQRSTUVWXYZ"[x%31]).join("");
+  sessionStorage.setItem("inq-id",id); // o mesmo ID num reenvio evita linhas duplicadas
+  const data={tipo:"inquerito",id,ts:Date.now(),
+    geral:val("geral"),sessao:val("sessao"),relevancia:val("relevancia"),pratica:$("pratica").value.trim(),
+    org_inscricao:val("org_inscricao"),org_rececao:val("org_rececao"),org_almoco:val("org_almoco"),org_horarios:val("org_horarios"),org_espaco:val("org_espaco"),
+    melhorar:$("melhorar").value.trim(),temas:$("temas").value.trim(),proxima:val("proxima"),recomenda:val("recomenda"),
+    testemunho:$("testemunho").value.trim(),autoriza:$("autoriza").checked?"Sim":"Não",nome:$("autoriza").checked?$("nome").value.trim():""};
+  const body=JSON.stringify(data), headers={"Content-Type":"text/plain;charset=utf-8"};
+  const post=(opts,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(SHEETS,{method:"POST",headers,body,signal:c.signal,...opts}).finally(()=>clearTimeout(t))};
+  let ok=false;
+  try{
+    const r=await post({},20000);
+    ok=r.ok&&["ok","repetido"].includes((await r.text()).trim());
+  }catch(_){
+    // se o browser bloquear a leitura da resposta, envia sem a ler (o ID evita duplicados)
+    try{await post({mode:"no-cors",keepalive:true},20000);ok=true}catch(_){ok=false}
+  }
+  if(ok){
+    sessionStorage.removeItem("inq-id");
+    $("f").hidden=true;$("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    const m=$("msg");m.className="err";m.textContent="Não foi possível enviar. Verifique a ligação e tente novamente dentro de instantes.";
+    btn.disabled=false;btn.textContent="Enviar respostas";
+  }
+});
+</script>
+</body>
+</html>
