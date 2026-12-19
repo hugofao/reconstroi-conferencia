@@ -71,11 +71,11 @@ footer a{color:var(--mut)}
 <body>
 
 <header><div class="w">
-  <div class="top"><img src="../assets/logo.png" alt="" width="64" height="64"><a href="../"><span>[</span>RE<span>]</span>CONSTRÓI</a></div>
+  <div class="top"><img src="../assets/logo.png" alt="" width="64" height="64"><a href="https://reconstroi-adb.lovable.app/" target="_top"><span>[</span>RE<span>]</span>CONSTRÓI</a></div>
   <small>Vistoria da obra · Inquérito de avaliação</small>
   <h1>Como correu a <i>[RE]CONSTRÓI</i>?</h1>
   <p>Obrigado por ter estado connosco nos dias 28 e 29 de novembro na AD Benfica. A sua opinião ajuda-nos a preparar a próxima edição, já marcada para <b>23 e 24 de outubro de 2027</b>.</p>
-  <p style="color:var(--mut);font-size:14px">Demora cerca de 3 minutos. Não pedimos o seu nome nem o seu email. Os campos com <span class="req">*</span> são obrigatórios.</p>
+  <p style="color:var(--mut);font-size:14px">Demora cerca de 2 minutos. Não pedimos o seu nome nem o seu email. Os campos com <span class="req">*</span> são obrigatórios.</p>
 </div></header>
 
 <main class="w">
@@ -121,13 +121,9 @@ footer a{color:var(--mut)}
     <textarea id="melhorar" maxlength="1500" aria-label="O que melhoraria numa próxima edição?"></textarea>
   </fieldset>
 
-  <fieldset id="q7">
-    <legend><b>7.</b>Que temas gostaria de ver no futuro?</legend>
-    <textarea id="temas" maxlength="1500" aria-label="Que temas gostaria de ver no futuro?"></textarea>
-  </fieldset>
 
   <fieldset id="q8">
-    <legend><b>8.</b>Participaria numa próxima edição? <span class="req">*</span></legend>
+    <legend><b>7.</b>Participaria numa próxima edição? <span class="req">*</span></legend>
     <div class="scale">
       <label><input type="radio" name="proxima" value="Sim"><span>Sim</span></label>
       <label><input type="radio" name="proxima" value="Talvez"><span>Talvez</span></label>
@@ -136,20 +132,11 @@ footer a{color:var(--mut)}
   </fieldset>
 
   <fieldset id="q9">
-    <legend><b>9.</b>Recomendaria a um amigo? <span class="req">*</span><small>De 0 (de certeza que não) a 10 (de certeza que sim).</small></legend>
+    <legend><b>8.</b>Recomendaria a um amigo? <span class="req">*</span><small>De 0 (de certeza que não) a 10 (de certeza que sim).</small></legend>
     <div class="scale n11" data-name="recomenda" data-n="10" data-from="0"></div>
     <div class="ends"><span>0 · Não recomendaria</span><span>10 · Recomendaria de certeza</span></div>
   </fieldset>
 
-  <fieldset id="q10">
-    <legend><b>10.</b>Deixe uma palavra ou testemunho que possamos partilhar, com a sua autorização. <small>Opcional.</small></legend>
-    <textarea id="testemunho" maxlength="1500" aria-label="Palavra ou testemunho"></textarea>
-    <label class="chk"><input type="checkbox" id="autoriza"> Autorizo a equipa [RE]CONSTRÓI a partilhar este testemunho (por exemplo, no website ou nas redes sociais).</label>
-    <div class="sub" id="nome-wrap" hidden>
-      <label for="nome">Como quer ser identificado? <small style="font-weight:400;color:var(--mut)">(opcional, ex.: "João, 45 anos". Se deixar vazio, fica anónimo.)</small></label>
-      <input type="text" id="nome" maxlength="80" autocomplete="off">
-    </div>
-  </fieldset>
 
   <button class="btn" id="go" type="submit">Enviar respostas</button>
   <div id="msg" role="alert" aria-live="assertive"></div>
@@ -159,7 +146,6 @@ footer a{color:var(--mut)}
   <h2>Obrigado! 🧱</h2>
   <p>As suas respostas foram recebidas. Vão ajudar-nos muito a preparar a próxima edição.</p>
   <p>Até <b>23 e 24 de outubro de 2027</b>.</p>
-  <p style="margin-top:18px"><a href="../">Voltar ao website da [RE]CONSTRÓI</a></p>
 </div>
 </main>
 
@@ -182,12 +168,11 @@ document.querySelectorAll(".scale[data-n]").forEach(s=>{
   }
 });
 const val=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||"";
-$("autoriza").addEventListener("change",()=>{$("nome-wrap").hidden=!$("autoriza").checked});
 document.addEventListener("change",e=>{const fs=e.target.closest("fieldset");if(fs)fs.classList.remove("bad")});
 
 const OBRIG=[["q1",["geral"],"1. Avaliação geral"],["q2",["sessao"],"2. Sessão que o marcou mais"],["q3",["relevancia"],"3. Relevância dos temas"],
   ["q5",["org_inscricao","org_rececao","org_almoco","org_horarios","org_espaco"],"5. Organização (responda aos 5 pontos)"],
-  ["q8",["proxima"],"8. Próxima edição"],["q9",["recomenda"],"9. Recomendaria a um amigo"]];
+  ["q8",["proxima"],"7. Próxima edição"],["q9",["recomenda"],"8. Recomendaria a um amigo"]];
 
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -205,8 +190,7 @@ $("f").addEventListener("submit",async e=>{
   const data={tipo:"inquerito",id,ts:Date.now(),
     geral:val("geral"),sessao:val("sessao"),relevancia:val("relevancia"),pratica:$("pratica").value.trim(),
     org_inscricao:val("org_inscricao"),org_rececao:val("org_rececao"),org_almoco:val("org_almoco"),org_horarios:val("org_horarios"),org_espaco:val("org_espaco"),
-    melhorar:$("melhorar").value.trim(),temas:$("temas").value.trim(),proxima:val("proxima"),recomenda:val("recomenda"),
-    testemunho:$("testemunho").value.trim(),autoriza:$("autoriza").checked?"Sim":"Não",nome:$("autoriza").checked?$("nome").value.trim():""};
+    melhorar:$("melhorar").value.trim(),proxima:val("proxima"),recomenda:val("recomenda")};
   const body=JSON.stringify(data), headers={"Content-Type":"text/plain;charset=utf-8"};
   const post=(opts,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(SHEETS,{method:"POST",headers,body,signal:c.signal,...opts}).finally(()=>clearTimeout(t))};
   let ok=false;
