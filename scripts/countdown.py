@@ -17,6 +17,8 @@ CAMPANHAS = {
             "assunto": lambda dias, faltam: "[RE] CONSTRÓI - Já só faltam algumas horas!"},
     "obrigado": {"html": "countdown/obrigado.html", "txt": "countdown/obrigado.txt", "enviados": "countdown/enviados-obrigado.txt", "min_dias": -60,
                  "assunto": lambda dias, faltam: "[RE]CONSTRÓI - Obrigado por teres vindo à obra!"},
+    "inquerito": {"html": "countdown/inquerito.html", "txt": "countdown/inquerito.txt", "enviados": "countdown/enviados-inquerito.txt", "min_dias": -400,
+                  "assunto": lambda dias, faltam: "[RE]CONSTRÓI - Vistoria da obra: a tua opinião conta"},
 }
 
 def esc(v):
