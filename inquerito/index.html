@@ -72,11 +72,13 @@ footer a{color:var(--mut)}
 
 <header><div class="w">
   <div class="top"><img src="../assets/logo.png" alt="" width="64" height="64"><a href="https://reconstroi-adb.lovable.app/" target="_top"><span>[</span>RE<span>]</span>CONSTRÓI</a></div>
+  <div id="intro">
   <small>Vistoria da obra · Inquérito</small>
   <h1>Como vai a <i>obra</i>?</h1>
   <p>Já passaram algumas semanas desde que, a 28 e 29 de novembro, lançámos juntos as fundações. Os andaimes foram desmontados, mas a construção não parou: continua em casa, no trabalho e na igreja.</p>
   <p>Chegou a hora da vistoria. Queremos saber como a obra tem avançado desde então e o que podemos melhorar na planta da próxima edição, já marcada para <b>23 e 24 de outubro de 2027</b>.</p>
   <p style="color:var(--mut);font-size:14px">Demora cerca de 2 minutos. Não pedimos o seu nome nem o seu email. Os campos com <span class="req">*</span> são obrigatórios.</p>
+  </div>
 </div></header>
 
 <main class="w">
@@ -204,7 +206,7 @@ $("f").addEventListener("submit",async e=>{
   }
   if(ok){
     sessionStorage.removeItem("inq-id");
-    $("f").hidden=true;$("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+    $("f").hidden=true;$("intro").hidden=true;$("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
   }else{
     const m=$("msg");m.className="err";m.textContent="Não foi possível enviar. Verifique a ligação e tente novamente dentro de instantes.";
     btn.disabled=false;btn.textContent="Enviar respostas";
