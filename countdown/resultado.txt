@@ -1,9 +1,12 @@
-Data (Lisboa): 2026-11-30 | Faltam -2 dias
-Modo: simular | Campanha: obrigado
+Data (Lisboa): 2026-12-19 | Faltam -21 dias
+Modo: teste | Campanha: inquerito
 Linhas no Excel: 155
 Emails únicos válidos: 94
 Excluídos (refs E94UD4): 29
 Repetidos: 32
 Sem email válido: 0
-Já tinham recebido antes: 94
-Por enviar: 0
+Já tinham recebido antes: 0
+Por enviar: 94
+Teste: endereço de teste encontrado no Excel
+Enviados agora: 1
+Falhas: 0
