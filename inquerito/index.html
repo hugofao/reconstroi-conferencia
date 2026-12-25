@@ -200,10 +200,7 @@ $("f").addEventListener("submit",async e=>{
   try{
     const r=await post({},20000);
     ok=r.ok&&["ok","repetido"].includes((await r.text()).trim());
-  }catch(_){
-    // se o browser bloquear a leitura da resposta, envia sem a ler (o ID evita duplicados)
-    try{await post({mode:"no-cors",keepalive:true},20000);ok=true}catch(_){ok=false}
-  }
+  }catch(_){ok=false} // só dá por enviado o que o Apps Script confirmar (o ID evita duplicados ao repetir)
   if(ok){
     sessionStorage.removeItem("inq-id");
     $("f").hidden=true;$("intro").hidden=true;$("done").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
